@@ -1,0 +1,139 @@
+# agent-skills
+
+Curated, LLM-agnostic agent skills for creating **video and motion with code** — launch films, product videos, social clips, captions and sound. No After Effects required.
+
+Every skill here is a standard `SKILL.md` (name + description frontmatter) that works with **any** coding agent — Claude Code, Cursor, GitHub Copilot, Codex, Gemini CLI, Muse, or a plain LLM pointed at the folder. Nothing here is Claude-only.
+
+**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason.
+
+## How to use
+
+### Install a skill
+
+Copy the skill folder into your agent's skills directory:
+
+| Agent | Skills directory |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Cursor | `~/.cursor/skills/` (or `.cursor/skills/` per project) |
+| GitHub Copilot | `.github/skills/` |
+| Codex | `~/.codex/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| Muse | point it at this repo's `skills/` folder |
+| Any other LLM | paste the skill's `SKILL.md` into the conversation |
+
+```bash
+# Example: install the ffmpeg skill for Claude Code
+cp -r skills/ffmpeg ~/.claude/skills/ffmpeg
+```
+
+Or clone the whole collection and let your agent discover skills from it:
+
+```bash
+git clone https://github.com/YanErnesto/agent-skills.git
+```
+
+### Just ask
+
+Once installed, you don't need to invoke skills by name. Describe the job and the agent picks the right one:
+
+- *"Make a 30-second launch video for this product"* → cinetic
+- *"Cut this footage to 9:16, add captions and export for Reels"* → ffmpeg
+- *"Clone the hero animation from this site into my Next.js app"* → reanimate
+- *"Add background music and sound effects, properly licensed"* → openverse-sfx
+
+## Skills
+
+### Core pipeline — start here
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [ffmpeg](skills/ffmpeg) | Local video editor for agents: cut, join, reframe 9:16, captions, loudness, platform exports, verification. 41 typed tools, probe → edit → verify. | Every video job: cutting, captioning, reframing, exporting for YouTube/Reels/TikTok. The foundation under everything else here. | FFmpeg 6.1+, Python 3.10+, stdlib only, no cloud | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) (MIT) |
+| [remotion](skills/remotion) | Official Remotion skills (14 sub-skills): video as React/TypeScript code — create, markup, studio, render, captions, maps, SaaS. Start at `remotion-best-practices`. | Building product videos, demos and templated social clips as versioned code, rendered in CI. | Node 16+, React + TypeScript, Remotion 4 | [remotion-dev/skills](https://github.com/remotion-dev/skills) |
+| [motion-design](skills/motion-design) | Motion principles for UI: timing/easing tables, Disney's 12 principles adapted for UI, 4 motion personalities, ready recipes. Zero dependencies. | Before any other skill: consistent timing, easing and a brand motion identity for sites and videos. | None (text only) | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) (MIT) |
+
+### Films & product videos
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [cinetic](skills/cinetic) ⭐ | Turns the agent into a film director: concept → plan from 273 techniques → renders 20–60 s launch films, UI walkthroughs, teasers and logo stings in Remotion (React) or HyperFrames (HTML + GSAP). | Launch films and product promos. **Top pick for this collection.** | Node 22+, FFmpeg 6+, headless Chromium | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) (MIT) |
+| [anidoodle](skills/anidoodle) ⭐ | Illustrations drawn entirely as code (Canvas + three.js): stills, films, explainers, 3D motion, 32 illustration styles, launch-video kit with 16:9/1:1/4:5/9:16 from one timeline. Deterministic output. | Illustrated product videos, launch videos, social loops/stickers, site art. **Top pick for marketing content.** | Node 18+, Playwright Chromium, FFmpeg | [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0) |
+| [motionmaxxing](skills/motionmaxxing) | Builds launch films/promos as plain HTML + GSAP, rendered in Chrome + FFmpeg. Captures a brand from its website, then grades its own render with measured gates (slop → mid → maxxed). | The alternative to cinetic: pick **cinetic OR motionmaxxing, not both**. Choose this one for HTML-based films or its stricter self-critique. | Node 22+, Python 3, FFmpeg, Chrome | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) (Apache-2.0) |
+| [effectcraft](skills/effectcraft) | Agent skill for EffectCraft, a free open-source After Effects alternative (Rust): layered comps, keyframes, 308 effects, keying/masks/tracking, Lottie import/export. | Real VFX/compositing: logo reveals, lower thirds, overlays. **Watchlist — the app is alpha and not yet recommended for production client work.** | Rust 1.95+ or prebuilt app | [hermes-pro/storytold-skills](https://github.com/hermes-pro/storytold-skills) (skill) · [storytold/effectcraft](https://github.com/storytold/effectcraft) (app) |
+
+### Animation & interactive
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [reanimate](skills/reanimate) | Reverse-engineers an animation from a URL, recording or Lottie file, rebuilds it in your own codebase, then compares the clone frame-by-frame (timing ±80 ms, easing, pixels) until it matches. | Cloning a reference hero/loader/card animation into a Next.js/React site, with measured proof it matches. | Bun 1.1+, Playwright + Chromium, FFmpeg | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) (MIT) |
+| [r3f-postprocessing](skills/r3f-postprocessing) | React wrapper for post-processing in React Three Fiber: Bloom, Depth of Field, Noise, Vignette, Chromatic Aberration, Tone Mapping, SSAO. | Adding a filmic finish to a 3D scene or product visual in React/Next.js. | React 19, @react-three/fiber ≥ 9.7, three ≥ 0.156 | [enzed/r3f-skills](https://github.com/enzed/r3f-skills) (MIT) · lib: [pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) |
+| [tweakpane](skills/tweakpane) | Dependency-free GUI pane: sliders, colour pickers, numeric inputs to tune parameters live in the browser. | Tuning animation values live, interactive demos and configurators. A library, not an agent skill — this folder is a usage guide. | None | [cocopon/tweakpane](https://github.com/cocopon/tweakpane) (MIT) |
+
+### Audio & captions
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [openverse-sfx](skills/openverse-sfx) | Licensed soundtrack for $0: searches Openverse's 5.2M free audio files, beat-matches music to cuts, places one SFX per big move, masters to −16 LUFS, writes `credits.txt`. | Music and sound effects for any video, with licensing handled properly. | FFmpeg, Python 3 + librosa | [Varnan-Tech/opendirectory](https://github.com/Varnan-Tech/opendirectory) (MIT) |
+| [whisperx](skills/whisperx) | Fast **local** speech recognition with word-level timestamps for captions. | TikTok-style word-by-word highlighted captions for Reels/Shorts, in Portuguese or English, without sending audio to any cloud. | Python, PyTorch, FFmpeg | [m-bain/whisperX](https://github.com/m-bain/whisperX) (BSD-2-Clause) |
+
+### Style reference
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [mg-styles-15](skills/mg-styles-15) | 15 motion-design styles as ready prompts + original demo source (flat vector, isometric 2.5D, HUD, sticker explainer, Bauhaus, synthwave, pixel art…). | Picking a visual style for a short film/reel and starting from a proven prompt. A reference library, not an installable tool. | Node 22+, Chrome, FFmpeg | [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) (MIT) |
+
+## Suggested order
+
+1. **ffmpeg** + **remotion** — the core pipeline
+2. **motion-design** — foundations (timing, easing, brand motion)
+3. **cinetic** — launch films
+4. **anidoodle** — illustrated / social content
+5. **openverse-sfx** + **whisperx** — audio and captions
+6. **reanimate** — when cloning a reference animation
+7. **r3f-postprocessing** + **tweakpane** — interactive 3D / demo work
+8. **mg-styles-15** — style reference
+9. **motionmaxxing** — the cinetic alternative
+10. **effectcraft** — watchlist, revisit when the app leaves alpha
+
+## What was left out (and why)
+
+From the original 18, these 5 were deliberately excluded:
+
+| Skill | Why |
+|---|---|
+| huashu-art-motion | Docs in Chinese, Python/uv toolchain, art-history styles with little B2B use; duplicates anidoodle's explainer grammars. |
+| Manim | Math-education animation (equations, proofs); its own docs say it is not for social/marketing video, and the skill wrapper is stale since Jan 2026. |
+| blender-skills | Full 3D/game production pipeline (rigging, baking, LODs) — massive overkill for marketing/product video. |
+| three.quarks | Game VFX (explosions, magic, weather) for three.js games; niche for this collection. |
+| librosa (standalone) | Beat detection is already covered by openverse-sfx and ffmpeg; the only verified wrapper was a 0-star monorepo. |
+
+## Security notes
+
+- Every `SKILL.md` and README in this collection was read in full and checked for hidden exfiltration, credential theft, obfuscated code and prompt-injection language. **None was found.**
+- Bundled scripts in the large packs (anidoodle, cinetic, motionmaxxing) were **not** line-audited in full. Audit scripts before running them in a production workflow, and only install skills from the known source repos linked above.
+  - `motion-design` suggests the LottieFiles Creator MCP **once**, only if you explicitly ask for a rendered file — an upsell, not a hidden instruction.
+  - `motionmaxxing`'s bundled GSAP runtime is **not open source** — check its license before commercial use. Its ElevenLabs integration is opt-in and only uses a key you provide.
+  - `whisperx` here is the **local** library. A cloud wrapper exists that uploads audio to Replicate and charges per call — it is intentionally not included.
+  - `reanimate` downloads assets from the target site when capturing — respect the original site's copyright; cloning a competitor's assets wholesale is a legal risk, not a technical one.
+
+## Binary assets
+
+This repo ships **text only**. A few binary assets from the upstream skills are not included: the fonts bundled with `anidoodle` (`engine/assets/fonts/*.ttf`), its reference images, and the sample brand logos in `cinetic/kit/public/logos/`. Everything else in those skills works without them (anidoodle falls back to system fonts for rendering; cinetic fetches real logos on demand).
+
+To restore the exact upstream assets, shallow-clone the source repo and copy the folder:
+
+```bash
+git clone --depth 1 https://github.com/alexgreensh/anidoodle.git
+cp -r anidoodle/skills/anidoodle/engine/assets skills/anidoodle/engine/assets
+
+git clone --depth 1 https://github.com/Leonxlnx/cinetic.git
+cp -r cinetic/skills/cinetic/kit/public skills/cinetic/kit/public
+```
+
+## Licenses
+
+Each skill keeps its original author's license (MIT, Apache-2.0 or BSD-2-Clause — see the table and each skill folder). This collection's own files (this README and the three original guides in `mg-styles-15`, `tweakpane` and `whisperx`) are MIT.
+
+## Contributing
+
+Found a better skill, a broken link, or a security issue in a vendored skill? Open an issue or PR. New skills should be: usable by any LLM (not Claude-only), vendored with their scripts (not just a link), and checked with the same security bar as above.
