@@ -1,10 +1,10 @@
 # agent-skills
 
-Curated, LLM-agnostic agent skills for creating **video and motion with code** — launch films, product videos, social clips, captions and sound — plus a **web design & interface** section for building sites that don't look AI-made. No After Effects required.
+Curated, LLM-agnostic agent skills for creating **video and motion with code** — launch films, product videos, social clips, captions and sound — plus **web design, design & art, documents and marketing** sections for building sites that don't look AI-made and selling what you built. No After Effects required.
 
 Every skill here is a standard `SKILL.md` (name + description frontmatter) that works with **any** coding agent — Claude Code, Cursor, GitHub Copilot, Codex, Gemini CLI, Muse, or a plain LLM pointed at the folder. Nothing here is Claude-only.
 
-**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason. Six more skills were added later (Dec 2026) from posts by [@felipe.sf.insider](https://www.instagram.com/felipe.sf.insider) (reverse-engineering any video into code) and [@quaseemprod](https://www.instagram.com/quaseemprod) (five tools to give Claude Code visual direction), checked with the same bar — 19 skills total.
+**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason. Six more skills were added later (Dec 2026) from posts by [@felipe.sf.insider](https://www.instagram.com/felipe.sf.insider) (reverse-engineering any video into code) and [@quaseemprod](https://www.instagram.com/quaseemprod) (five tools to give Claude Code visual direction), checked with the same bar. A second @nikolassfaria reel (Dec 2026, 12 skills for Muse) added nine more entries after the same audit — Remotion and Lottie motion-design were already here, Blender stayed excluded — **28 entries total**.
 
 ## How to use
 
@@ -70,6 +70,8 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 | [reanimate](skills/reanimate) | Reverse-engineers an animation from a URL, recording or Lottie file, rebuilds it in your own codebase, then compares the clone frame-by-frame (timing ±80 ms, easing, pixels) until it matches. | Cloning a reference hero/loader/card animation into a Next.js/React site, with measured proof it matches. | Bun 1.1+, Playwright + Chromium, FFmpeg | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) (MIT) |
 | [rea-video](skills/rea-video) | Reverse-engineers a whole reference video: shot-by-shot breakdown (live action / film clip / AI-generated / 3D / 2D / code-rendered / screen recording), overlay layers (captions, stickers, picture-in-picture), voice/music/SFX placement, editing rhythm — then an executable remake plan. Skill text is mostly Chinese; it replies in your language. The CLI itself is not vendored; the skill installs it from upstream. | "How was this video made / is it AI / how do I remake it?" — whole-video analysis + remake plan, where reanimate clones a single site animation. | Python 3.10+, FFmpeg; CLI via `pip install` from upstream | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) (Apache-2.0) |
 | [r3f-postprocessing](skills/r3f-postprocessing) | React wrapper for post-processing in React Three Fiber: Bloom, Depth of Field, Noise, Vignette, Chromatic Aberration, Tone Mapping, SSAO. | Adding a filmic finish to a 3D scene or product visual in React/Next.js. | React 19, @react-three/fiber ≥ 9.7, three ≥ 0.156 | [enzed/r3f-skills](https://github.com/enzed/r3f-skills) (MIT) · lib: [pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) |
+| [gsap](skills/gsap) | Official GreenSock skills (8 sub-skills): core tweens, timelines, ScrollTrigger, plugins (Flip, Draggable, SplitText…), utils, React (`useGSAP`), Vue/Svelte, performance. Start at `gsap-core`. | Any GSAP animation work on the web — scroll-driven sections, pinned scenes, framework cleanup done right. The library motionmaxxing/cinetic render with, taught by its makers. | `npm install gsap` (+ `@gsap/react` for React) | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) (MIT) |
+| [anatomy](skills/anatomy) | Explains a technical idea as a real physical object: invents an instrument (dial gauge, lock, plotter) whose working *is* the concept, drawn as detailed interactive isometric SVG/WebGL with live readouts. Examples folder not vendored (see Binary assets). | Explainer figures for docs, landing pages and posts where a box-and-arrow diagram would be forgettable. Slow, crafted work — a figure can take an hour+. | Node 20.10+, Chrome/Chromium for checks | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) (MIT) |
 | [tweakpane](skills/tweakpane) | Dependency-free GUI pane: sliders, colour pickers, numeric inputs to tune parameters live in the browser. | Tuning animation values live, interactive demos and configurators. A library, not an agent skill — this folder is a usage guide. | None | [cocopon/tweakpane](https://github.com/cocopon/tweakpane) (MIT) |
 
 ### Audio & captions
@@ -93,7 +95,29 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 | [image-to-code](skills/image-to-code) | Image-first website building: generates the design image(s) first, analyses them deeply, then implements the site to match — section by section, hero kept clean and readable. | Visually-led pages where you want to approve the look as an image before code exists. The image-first counterpart to design-taste-frontend's code-first flow. | Image generation tool + any frontend stack | [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) (MIT) |
 | [awesome-design-md](skills/awesome-design-md) | Guide to a library of 134 `DESIGN.md` files reverse-engineering real design systems (Apple, Airbnb, Anthropic, Arc…): colour/typography/spacing tokens an agent can build against. The 134 files stay upstream; this folder explains how to pick and adapt one. | Starting a site with no design system, or giving a client 2–3 proven visual directions fast. Adapt the tokens, don't impersonate the brand. | None (text only) | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) |
 | [web-design-guidelines](skills/web-design-guidelines) | Reviews UI code against Vercel's Web Interface Guidelines: accessibility, focus states, forms, animation, typography, performance details. | "Review my UI / audit this page for accessibility and UX best practices" before shipping. | None (text only) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT declared in README; no LICENSE file upstream) |
+| [frontend-design](skills/frontend-design) | Anthropic's official design-direction skill: subject-grounded aesthetic choices, typography as personality, a named list of AI-default looks to avoid, plan → critique → build. Text only, zero deps. | Before building any UI, alongside design-taste-frontend: this one sets direction and taste, tasteskill enforces build quality with its gate. | None (text only) | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
+| [ui-ux-pro-max](skills/ui-ux-pro-max) | Searchable local design intelligence: 80 styles, 194 product palettes with reasoning, 74 font pairings, 141 UX guidelines, icons, GSAP presets, chart types, 23 stacks — queried by a bundled Python search, no cloud. | Picking a style/palette/font system for a product type fast, and UX rule checks. Overlaps web-design-guidelines (Vercel's audit rules) — this one generates the system, that one audits against rules. | Python 3, no other deps | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) |
 | [playwright-cli](skills/playwright-cli) | Official Playwright CLI skill: drive a real browser from the agent — navigate, click, fill forms, screenshot, record video, mock requests, generate tests. Token-efficient alternative to Playwright MCP. | Verifying what a page actually looks like/behaves like, form flows, visual QA of the sites the other skills build. | Node, `npm install -g @playwright/cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) (Apache-2.0) |
+
+### Design & art
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [algorithmic-art](skills/algorithmic-art) | Generative art with p5.js: writes an algorithmic philosophy, then a seeded, reproducible interactive viewer with parameter controls. | Original generative visuals for posts, covers and site art — reproducible from a seed, not a one-off image. | p5.js (CDN), browser | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
+| [canvas-design](skills/canvas-design) | Static visual art as PNG/PDF: invents a design-philosophy movement, then expresses it as a poster-grade canvas, 90% visual / 10% text. Bundled fonts not vendored (see Binary assets). | Posters, covers, social art pieces with a deliberate aesthetic system behind them. | Python (reportlab/Pillow) | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
+
+### Documents & testing
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [pptx](skills/pptx) | Anthropic's PowerPoint skill: create/edit decks with python-pptx, template editing via XML, thumbnails and validation scripts. | Client decks and pitch presentations as real .pptx files. Note: many agents already do documents natively — this is the portable, script-backed version. | Python, python-pptx, LibreOffice for thumbnails | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
+| [webapp-testing](skills/webapp-testing) | Anthropic's Playwright testing skill: server lifecycle helper, element discovery, console-log capture, screenshot-first automation patterns. | Verifying a local web app end-to-end. Overlaps playwright-cli (interactive browser driving) — this one is test-script oriented. | Python, Playwright | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
+
+### Marketing
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [marketing](skills/marketing) | Curated subset (6 of 53) of Corey Haines' marketing skills: `ads` (Google/Meta/LinkedIn paid strategy), `ad-creative`, `pricing`, `offers`, `launch`, `copywriting`. The other 47 stay upstream. | Planning paid campaigns, pricing an offer, launching a product/infoproduct, writing landing-page copy. Strategy and copy only — no account connections. | None (text only) | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
 
 ## Suggested order
 
@@ -111,6 +135,11 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 12. **design-taste-frontend** + **awesome-design-md** — client sites: direction from a DESIGN.md, build quality from tasteskill
 13. **image-to-code** — image-first alternative for visually-led pages
 14. **web-design-guidelines** + **playwright-cli** — audit and visually verify before shipping
+15. **frontend-design** + **ui-ux-pro-max** — direction and a searchable design system before building
+16. **gsap** — web animation done the official way
+17. **algorithmic-art** + **canvas-design** + **anatomy** — original art and explainer figures
+18. **marketing** — ads, offers, pricing, launch, copywriting
+19. **pptx** + **webapp-testing** — decks and test scripts when the agent lacks them natively
 
 ## Setup tips
 
@@ -133,11 +162,14 @@ From the original 18, these 5 were deliberately excluded:
 ## Security notes
 
 - Every `SKILL.md` and README in this collection was read in full and checked for hidden exfiltration, credential theft, obfuscated code and prompt-injection language. **None was found.**
-- Bundled scripts in the large packs (anidoodle, cinetic, motionmaxxing, design-taste-frontend) were **not** line-audited in full. Audit scripts before running them in a production workflow, and only install skills from the known source repos linked above.
+- Bundled scripts in the large packs (anidoodle, cinetic, motionmaxxing, design-taste-frontend, anatomy, ui-ux-pro-max, pptx) were **not** line-audited in full. Audit scripts before running them in a production workflow, and only install skills from the known source repos linked above.
   - `design-taste-frontend` declares a Claude Code **Stop hook** in its frontmatter that auto-runs `scripts/gate.mjs` (its finish gate) at the end of a session. It is the skill's own checker, but know it executes automatically — remove the `hooks:` block from `SKILL.md` if you don't want that.
   - `rea-video` has commercial sponsors (ChatCut, Doubao) and its remake references route some workflows through them; an optional Gemini VLM step sends frames to Google if you enable it. The core analysis runs locally.
   - `playwright-cli` can attach to your **real browser profile** (cookies and logged-in sessions) via its extension/CDP mode. Powerful for testing your own accounts; treat anything it can see as exposed to the agent, and prefer a clean profile by default.
   - `web-design-guidelines` comes from a repo whose README declares MIT but which ships **no LICENSE file** — vendored as-is with that caveat.
+  - `marketing` comes from a library funded by disclosed "Verified Partners" (tool integrations listed in the upstream README). The six vendored skills are strategy/copy text with no account connections, credentials or checkout flows; partner tools were not vendored.
+  - `pptx` scripts shell out to LibreOffice (`soffice`) and compile a small socket shim for sandboxed VMs — local document conversion only, no network.
+  - `ui-ux-pro-max` runs a bundled Python search over local CSV data; it does not install packages or phone home.
   - `motion-design` suggests the LottieFiles Creator MCP **once**, only if you explicitly ask for a rendered file — an upsell, not a hidden instruction.
   - `motionmaxxing`'s bundled GSAP runtime is **not open source** — check its license before commercial use. Its ElevenLabs integration is opt-in and only uses a key you provide.
   - `whisperx` here is the **local** library. A cloud wrapper exists that uploads audio to Replicate and charges per call — it is intentionally not included.
@@ -148,6 +180,8 @@ From the original 18, these 5 were deliberately excluded:
 This repo ships **text only**. A few binary assets from the upstream skills are not included: the fonts bundled with `anidoodle` (`engine/assets/fonts/*.ttf`), its reference images, and the sample brand logos in `cinetic/kit/public/logos/`. Everything else in those skills works without them (anidoodle falls back to system fonts for rendering; cinetic fetches real logos on demand).
 
 `design-taste-frontend` is vendored as text only (`SKILL.md`, `references/`, `scripts/`): its upstream `assets/` and `library/` folders — ~1,600 files including licensed stand-in photographs (WebP/PNG/JPG) and component/icon libraries — are **not included**. The skill's guidance and gate scripts work without them; the photo/component libraries need the upstream copy.
+
+`canvas-design` is vendored without its bundled font files (`canvas-fonts/*.ttf`, ~5 MB; the OFL license texts are kept) and `anatomy` without its `examples/` folder (~25 MB including PDFs and screenshots). Both skills work without them — canvas-design falls back to system fonts, anatomy builds new figures from its kit.
 
 To restore the exact upstream assets, shallow-clone the source repo and copy the folder:
 
@@ -160,6 +194,12 @@ cp -r cinetic/skills/cinetic/kit/public skills/cinetic/kit/public
 
 git clone --depth 1 https://github.com/Leonxlnx/taste-skill.git
 cp -r taste-skill/skills/taste-skill/assets taste-skill/skills/taste-skill/library skills/design-taste-frontend/
+
+git clone --depth 1 https://github.com/anthropics/skills.git
+cp -r skills/skills/canvas-design/canvas-fonts skills/canvas-design/
+
+git clone --depth 1 https://github.com/wheresryan22/anatomy.git
+cp -r anatomy/examples skills/anatomy/
 ```
 
 ## Licenses
