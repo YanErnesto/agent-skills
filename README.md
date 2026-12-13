@@ -112,6 +112,12 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 13. **image-to-code** — image-first alternative for visually-led pages
 14. **web-design-guidelines** + **playwright-cli** — audit and visually verify before shipping
 
+## Setup tips
+
+Not skills — configuration notes worth keeping next to them:
+
+- [Claude Code model routing](docs/claude-code-model-routing.md) — Sonnet as the main model, Opus only as advisor (`/advisor opus`), Haiku for subagents. Stops paying Opus prices for routine work. From a Dec 2026 reel by [@felipetambara.ia](https://www.instagram.com/felipetambara.ia), verified against Anthropic's official docs.
+
 ## What was left out (and why)
 
 From the original 18, these 5 were deliberately excluded:
