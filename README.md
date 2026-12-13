@@ -1,10 +1,10 @@
 # agent-skills
 
-Curated, LLM-agnostic agent skills for creating **video and motion with code** — launch films, product videos, social clips, captions and sound. No After Effects required.
+Curated, LLM-agnostic agent skills for creating **video and motion with code** — launch films, product videos, social clips, captions and sound — plus a **web design & interface** section for building sites that don't look AI-made. No After Effects required.
 
 Every skill here is a standard `SKILL.md` (name + description frontmatter) that works with **any** coding agent — Claude Code, Cursor, GitHub Copilot, Codex, Gemini CLI, Muse, or a plain LLM pointed at the folder. Nothing here is Claude-only.
 
-**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason.
+**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason. Six more skills were added later (Dec 2026) from posts by [@felipe.sf.insider](https://www.instagram.com/felipe.sf.insider) (reverse-engineering any video into code) and [@quaseemprod](https://www.instagram.com/quaseemprod) (five tools to give Claude Code visual direction), checked with the same bar — 19 skills total.
 
 ## How to use
 
@@ -40,6 +40,8 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 - *"Make a 30-second launch video for this product"* → cinetic
 - *"Cut this footage to 9:16, add captions and export for Reels"* → ffmpeg
 - *"Clone the hero animation from this site into my Next.js app"* → reanimate
+- *"How was this reference video made? Is it AI? How do I remake it?"* → rea-video
+- *"Build a landing page that doesn't look AI-made"* → design-taste-frontend (+ awesome-design-md for direction)
 - *"Add background music and sound effects, properly licensed"* → openverse-sfx
 
 ## Skills
@@ -66,6 +68,7 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 | Skill | What it does | When to use it | Stack / deps | Source |
 |---|---|---|---|---|
 | [reanimate](skills/reanimate) | Reverse-engineers an animation from a URL, recording or Lottie file, rebuilds it in your own codebase, then compares the clone frame-by-frame (timing ±80 ms, easing, pixels) until it matches. | Cloning a reference hero/loader/card animation into a Next.js/React site, with measured proof it matches. | Bun 1.1+, Playwright + Chromium, FFmpeg | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) (MIT) |
+| [rea-video](skills/rea-video) | Reverse-engineers a whole reference video: shot-by-shot breakdown (live action / film clip / AI-generated / 3D / 2D / code-rendered / screen recording), overlay layers (captions, stickers, picture-in-picture), voice/music/SFX placement, editing rhythm — then an executable remake plan. Skill text is mostly Chinese; it replies in your language. The CLI itself is not vendored; the skill installs it from upstream. | "How was this video made / is it AI / how do I remake it?" — whole-video analysis + remake plan, where reanimate clones a single site animation. | Python 3.10+, FFmpeg; CLI via `pip install` from upstream | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) (Apache-2.0) |
 | [r3f-postprocessing](skills/r3f-postprocessing) | React wrapper for post-processing in React Three Fiber: Bloom, Depth of Field, Noise, Vignette, Chromatic Aberration, Tone Mapping, SSAO. | Adding a filmic finish to a 3D scene or product visual in React/Next.js. | React 19, @react-three/fiber ≥ 9.7, three ≥ 0.156 | [enzed/r3f-skills](https://github.com/enzed/r3f-skills) (MIT) · lib: [pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) |
 | [tweakpane](skills/tweakpane) | Dependency-free GUI pane: sliders, colour pickers, numeric inputs to tune parameters live in the browser. | Tuning animation values live, interactive demos and configurators. A library, not an agent skill — this folder is a usage guide. | None | [cocopon/tweakpane](https://github.com/cocopon/tweakpane) (MIT) |
 
@@ -82,6 +85,16 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 |---|---|---|---|---|
 | [mg-styles-15](skills/mg-styles-15) | 15 motion-design styles as ready prompts + original demo source (flat vector, isometric 2.5D, HUD, sticker explainer, Bauhaus, synthwave, pixel art…). | Picking a visual style for a short film/reel and starting from a proven prompt. A reference library, not an installable tool. | Node 22+, Chrome, FFmpeg | [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) (MIT) |
 
+### Web design & interface
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [design-taste-frontend](skills/design-taste-frontend) ⭐ | Anti-slop frontend skill ("tasteskill"): builds company/product sites at figma.com / x.ai level — plain copy in its own voice, one design system, real photography, quiet micro-interactions, plus a checker/finish gate that verifies the result in a real browser. Code-first. | Any landing page or company/product/shop/SaaS site that must not look generic or "AI-made", static HTML/CSS or inside React/Next.js/Vue/Svelte/Astro/Tailwind. **Top pick for client sites.** | Node 22+, Chrome/Edge/Chromium (FFmpeg optional) | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) |
+| [image-to-code](skills/image-to-code) | Image-first website building: generates the design image(s) first, analyses them deeply, then implements the site to match — section by section, hero kept clean and readable. | Visually-led pages where you want to approve the look as an image before code exists. The image-first counterpart to design-taste-frontend's code-first flow. | Image generation tool + any frontend stack | [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) (MIT) |
+| [awesome-design-md](skills/awesome-design-md) | Guide to a library of 134 `DESIGN.md` files reverse-engineering real design systems (Apple, Airbnb, Anthropic, Arc…): colour/typography/spacing tokens an agent can build against. The 134 files stay upstream; this folder explains how to pick and adapt one. | Starting a site with no design system, or giving a client 2–3 proven visual directions fast. Adapt the tokens, don't impersonate the brand. | None (text only) | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) |
+| [web-design-guidelines](skills/web-design-guidelines) | Reviews UI code against Vercel's Web Interface Guidelines: accessibility, focus states, forms, animation, typography, performance details. | "Review my UI / audit this page for accessibility and UX best practices" before shipping. | None (text only) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT declared in README; no LICENSE file upstream) |
+| [playwright-cli](skills/playwright-cli) | Official Playwright CLI skill: drive a real browser from the agent — navigate, click, fill forms, screenshot, record video, mock requests, generate tests. Token-efficient alternative to Playwright MCP. | Verifying what a page actually looks like/behaves like, form flows, visual QA of the sites the other skills build. | Node, `npm install -g @playwright/cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) (Apache-2.0) |
+
 ## Suggested order
 
 1. **ffmpeg** + **remotion** — the core pipeline
@@ -94,6 +107,10 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 8. **mg-styles-15** — style reference
 9. **motionmaxxing** — the cinetic alternative
 10. **effectcraft** — watchlist, revisit when the app leaves alpha
+11. **rea-video** — when a reference video needs dissecting before a remake
+12. **design-taste-frontend** + **awesome-design-md** — client sites: direction from a DESIGN.md, build quality from tasteskill
+13. **image-to-code** — image-first alternative for visually-led pages
+14. **web-design-guidelines** + **playwright-cli** — audit and visually verify before shipping
 
 ## What was left out (and why)
 
@@ -110,7 +127,11 @@ From the original 18, these 5 were deliberately excluded:
 ## Security notes
 
 - Every `SKILL.md` and README in this collection was read in full and checked for hidden exfiltration, credential theft, obfuscated code and prompt-injection language. **None was found.**
-- Bundled scripts in the large packs (anidoodle, cinetic, motionmaxxing) were **not** line-audited in full. Audit scripts before running them in a production workflow, and only install skills from the known source repos linked above.
+- Bundled scripts in the large packs (anidoodle, cinetic, motionmaxxing, design-taste-frontend) were **not** line-audited in full. Audit scripts before running them in a production workflow, and only install skills from the known source repos linked above.
+  - `design-taste-frontend` declares a Claude Code **Stop hook** in its frontmatter that auto-runs `scripts/gate.mjs` (its finish gate) at the end of a session. It is the skill's own checker, but know it executes automatically — remove the `hooks:` block from `SKILL.md` if you don't want that.
+  - `rea-video` has commercial sponsors (ChatCut, Doubao) and its remake references route some workflows through them; an optional Gemini VLM step sends frames to Google if you enable it. The core analysis runs locally.
+  - `playwright-cli` can attach to your **real browser profile** (cookies and logged-in sessions) via its extension/CDP mode. Powerful for testing your own accounts; treat anything it can see as exposed to the agent, and prefer a clean profile by default.
+  - `web-design-guidelines` comes from a repo whose README declares MIT but which ships **no LICENSE file** — vendored as-is with that caveat.
   - `motion-design` suggests the LottieFiles Creator MCP **once**, only if you explicitly ask for a rendered file — an upsell, not a hidden instruction.
   - `motionmaxxing`'s bundled GSAP runtime is **not open source** — check its license before commercial use. Its ElevenLabs integration is opt-in and only uses a key you provide.
   - `whisperx` here is the **local** library. A cloud wrapper exists that uploads audio to Replicate and charges per call — it is intentionally not included.
@@ -120,6 +141,8 @@ From the original 18, these 5 were deliberately excluded:
 
 This repo ships **text only**. A few binary assets from the upstream skills are not included: the fonts bundled with `anidoodle` (`engine/assets/fonts/*.ttf`), its reference images, and the sample brand logos in `cinetic/kit/public/logos/`. Everything else in those skills works without them (anidoodle falls back to system fonts for rendering; cinetic fetches real logos on demand).
 
+`design-taste-frontend` is vendored as text only (`SKILL.md`, `references/`, `scripts/`): its upstream `assets/` and `library/` folders — ~1,600 files including licensed stand-in photographs (WebP/PNG/JPG) and component/icon libraries — are **not included**. The skill's guidance and gate scripts work without them; the photo/component libraries need the upstream copy.
+
 To restore the exact upstream assets, shallow-clone the source repo and copy the folder:
 
 ```bash
@@ -128,11 +151,14 @@ cp -r anidoodle/skills/anidoodle/engine/assets skills/anidoodle/engine/assets
 
 git clone --depth 1 https://github.com/Leonxlnx/cinetic.git
 cp -r cinetic/skills/cinetic/kit/public skills/cinetic/kit/public
+
+git clone --depth 1 https://github.com/Leonxlnx/taste-skill.git
+cp -r taste-skill/skills/taste-skill/assets taste-skill/skills/taste-skill/library skills/design-taste-frontend/
 ```
 
 ## Licenses
 
-Each skill keeps its original author's license (MIT, Apache-2.0 or BSD-2-Clause — see the table and each skill folder). This collection's own files (this README and the three original guides in `mg-styles-15`, `tweakpane` and `whisperx`) are MIT.
+Each skill keeps its original author's license (MIT, Apache-2.0 or BSD-2-Clause — see the table and each skill folder; `web-design-guidelines` is the exception noted above). This collection's own files (this README and the four original guides in `mg-styles-15`, `tweakpane`, `whisperx` and `awesome-design-md`) are MIT.
 
 ## Contributing
 
