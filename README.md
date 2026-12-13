@@ -4,7 +4,7 @@ Curated, LLM-agnostic agent skills for creating **video and motion with code** �
 
 Every skill here is a standard `SKILL.md` (name + description frontmatter) that works with **any** coding agent — Claude Code, Cursor, GitHub Copilot, Codex, Gemini CLI, Muse, or a plain LLM pointed at the folder. Nothing here is Claude-only.
 
-**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason. Six more skills were added later (Dec 2026) from posts by [@felipe.sf.insider](https://www.instagram.com/felipe.sf.insider) (reverse-engineering any video into code) and [@quaseemprod](https://www.instagram.com/quaseemprod) (five tools to give Claude Code visual direction), checked with the same bar. A second @nikolassfaria reel (Dec 2026, 12 skills for Muse) added nine more entries after the same audit — Remotion and Lottie motion-design were already here, Blender stayed excluded — **28 entries total**.
+**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason. Six more skills were added later (Dec 2026) from posts by [@felipe.sf.insider](https://www.instagram.com/felipe.sf.insider) (reverse-engineering any video into code) and [@quaseemprod](https://www.instagram.com/quaseemprod) (five tools to give Claude Code visual direction), checked with the same bar. A second @nikolassfaria reel (Dec 2026, 12 skills for Muse) added nine more entries after the same audit — Remotion and Lottie motion-design were already here, Blender stayed excluded — **28 entries total**. A Dec 2026 carousel by [@pedro___neres](https://www.instagram.com/pedro___neres) added four more after the same audit — its fifth pick, Taste Skill, was already here as `design-taste-frontend` — **32 entries total**.
 
 ## How to use
 
@@ -97,7 +97,16 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 | [web-design-guidelines](skills/web-design-guidelines) | Reviews UI code against Vercel's Web Interface Guidelines: accessibility, focus states, forms, animation, typography, performance details. | "Review my UI / audit this page for accessibility and UX best practices" before shipping. | None (text only) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT declared in README; no LICENSE file upstream) |
 | [frontend-design](skills/frontend-design) | Anthropic's official design-direction skill: subject-grounded aesthetic choices, typography as personality, a named list of AI-default looks to avoid, plan → critique → build. Text only, zero deps. | Before building any UI, alongside design-taste-frontend: this one sets direction and taste, tasteskill enforces build quality with its gate. | None (text only) | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
 | [ui-ux-pro-max](skills/ui-ux-pro-max) | Searchable local design intelligence: 80 styles, 194 product palettes with reasoning, 74 font pairings, 141 UX guidelines, icons, GSAP presets, chart types, 23 stacks — queried by a bundled Python search, no cloud. | Picking a style/palette/font system for a product type fast, and UX rule checks. Overlaps web-design-guidelines (Vercel's audit rules) — this one generates the system, that one audits against rules. | Python 3, no other deps | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) |
+| [impeccable](skills/impeccable) | Paul Bakaus' anti-slop design skill: 24 commands (shape, critique, audit, polish, bolder, quieter, animate, harden, onboard…) across four surface modes (Persuade/Operate/Read/Experience), PRODUCT.md/DESIGN.md context, craft-floor checks and screenshot verification via a bundled engine launcher. | Designing or refining any frontend surface with a command vocabulary for each pass. Overlaps design-taste-frontend/frontend-design/ui-ux-pro-max — this one is the iterative critique/polish loop with persistent project context. | Shell launcher; engine binary downloaded once, checksum-verified (see Security notes) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) |
 | [playwright-cli](skills/playwright-cli) | Official Playwright CLI skill: drive a real browser from the agent — navigate, click, fill forms, screenshot, record video, mock requests, generate tests. Token-efficient alternative to Playwright MCP. | Verifying what a page actually looks like/behaves like, form flows, visual QA of the sites the other skills build. | Node, `npm install -g @playwright/cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) (Apache-2.0) |
+
+### Workflow & orchestration
+
+| Skill | What it does | When to use it | Stack / deps | Source |
+|---|---|---|---|---|
+| [caveman](skills/caveman) | Terse answer-first voice: no ceremony, short words, articles optional, payload (code, paths, numbers, errors) verbatim, plain prose restored for security warnings and irreversible actions. Prompt-only, 2 files. The upstream repo's CLI/proxy/hooks plugin are not vendored. | Cutting output tokens and reading time in terminal sessions. Honest numbers from upstream: ~3% fewer output tokens than a plain "answer concisely" control at the median — the win is readability, not magic. | None (text only) | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (Apache-2.0) |
+| [gstack](skills/gstack) | Curated subset (5 of 66 skills) of Garry Tan's engineering-team toolkit: `office-hours` (pushes back on your idea, writes a design doc), `review` (production bugs in your diff), `qa` (tests in a real browser), `careful` + `guard` (destructive-command protection). The full toolkit — setup script, Bun-compiled tools, remaining 61 skills — stays upstream. | A second look before merging, QA on a staging URL, and a guard against destructive shell commands. Overlaps playwright-cli/webapp-testing on browser QA — gstack adds the review/ship workflow around it. | Git + Bun upstream for full install; vendored skills are Markdown | [garrytan/gstack](https://github.com/garrytan/gstack) (MIT) |
+| [claude-octopus](skills/claude-octopus) | Original guide to the Claude Octopus plugin: multi-model orchestration (Claude host + 12 external providers), Double Diamond workflows, 75% consensus gate. The plugin engine stays upstream — this folder explains adoption, hooks and provider-credential caveats. | Research, architecture and review tasks where disagreement between models is the point. Heavier than anything else here; read the guide before installing. | Claude Code v2.1.14+, Node; provider CLIs/API keys optional | [nyldn/claude-octopus](https://github.com/nyldn/claude-octopus) (MIT) |
 
 ### Design & art
 
@@ -140,6 +149,10 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 17. **algorithmic-art** + **canvas-design** + **anatomy** — original art and explainer figures
 18. **marketing** — ads, offers, pricing, launch, copywriting
 19. **pptx** + **webapp-testing** — decks and test scripts when the agent lacks them natively
+20. **impeccable** — iterative design critique/polish loop on top of the design skills
+21. **gstack** — review, QA and destructive-command guard before shipping
+22. **caveman** — terse output when tokens and reading time matter
+23. **claude-octopus** — multi-model consensus for big decisions, guide first
 
 ## Setup tips
 
@@ -162,7 +175,7 @@ From the original 18, these 5 were deliberately excluded:
 ## Security notes
 
 - Every `SKILL.md` and README in this collection was read in full and checked for hidden exfiltration, credential theft, obfuscated code and prompt-injection language. **None was found.**
-- Bundled scripts in the large packs (anidoodle, cinetic, motionmaxxing, design-taste-frontend, anatomy, ui-ux-pro-max, pptx) were **not** line-audited in full. Audit scripts before running them in a production workflow, and only install skills from the known source repos linked above.
+- Bundled scripts in the large packs (anidoodle, cinetic, motionmaxxing, design-taste-frontend, anatomy, ui-ux-pro-max, pptx, impeccable, gstack) were **not** line-audited in full. Audit scripts before running them in a production workflow, and only install skills from the known source repos linked above.
   - `design-taste-frontend` declares a Claude Code **Stop hook** in its frontmatter that auto-runs `scripts/gate.mjs` (its finish gate) at the end of a session. It is the skill's own checker, but know it executes automatically — remove the `hooks:` block from `SKILL.md` if you don't want that.
   - `rea-video` has commercial sponsors (ChatCut, Doubao) and its remake references route some workflows through them; an optional Gemini VLM step sends frames to Google if you enable it. The core analysis runs locally.
   - `playwright-cli` can attach to your **real browser profile** (cookies and logged-in sessions) via its extension/CDP mode. Powerful for testing your own accounts; treat anything it can see as exposed to the agent, and prefer a clean profile by default.
@@ -170,6 +183,10 @@ From the original 18, these 5 were deliberately excluded:
   - `marketing` comes from a library funded by disclosed "Verified Partners" (tool integrations listed in the upstream README). The six vendored skills are strategy/copy text with no account connections, credentials or checkout flows; partner tools were not vendored.
   - `pptx` scripts shell out to LibreOffice (`soffice`) and compile a small socket shim for sandboxed VMs — local document conversion only, no network.
   - `ui-ux-pro-max` runs a bundled Python search over local CSV data; it does not install packages or phone home.
+  - `impeccable`'s launcher script downloads its engine binary once on first run and verifies it against the bundled `engine-checksums.txt` before executing. Optional edit hooks exist upstream (`reference/hooks.md`); the vendored `SKILL.md` declares no auto-run hook.
+  - `gstack`'s `careful` and `guard` skills declare **PreToolUse hooks** that intercept shell commands and ask before destructive ones — protective by design, but they do execute on every command while active. The upstream setup also compiles tools with Bun; only Markdown skills are vendored here.
+  - `claude-octopus` is a guide, not vendored code: the upstream plugin attaches 14+ lifecycle hooks and dispatches your tasks to external AI providers under your own accounts/API keys. Read `skills/claude-octopus/SKILL.md` before installing it.
+  - `caveman` as vendored is prompt-only text. The upstream repo also ships a CLI, a compression proxy and a hooks plugin — none of that is included here.
   - `motion-design` suggests the LottieFiles Creator MCP **once**, only if you explicitly ask for a rendered file — an upsell, not a hidden instruction.
   - `motionmaxxing`'s bundled GSAP runtime is **not open source** — check its license before commercial use. Its ElevenLabs integration is opt-in and only uses a key you provide.
   - `whisperx` here is the **local** library. A cloud wrapper exists that uploads audio to Replicate and charges per call — it is intentionally not included.
@@ -204,7 +221,7 @@ cp -r anatomy/examples skills/anatomy/
 
 ## Licenses
 
-Each skill keeps its original author's license (MIT, Apache-2.0 or BSD-2-Clause — see the table and each skill folder; `web-design-guidelines` is the exception noted above). This collection's own files (this README and the four original guides in `mg-styles-15`, `tweakpane`, `whisperx` and `awesome-design-md`) are MIT.
+Each skill keeps its original author's license (MIT, Apache-2.0 or BSD-2-Clause — see the table and each skill folder; `web-design-guidelines` is the exception noted above). This collection's own files (this README and the five original guides in `mg-styles-15`, `tweakpane`, `whisperx`, `awesome-design-md` and `claude-octopus`) are MIT.
 
 ## Contributing
 
