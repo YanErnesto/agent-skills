@@ -4,7 +4,7 @@ Curated, LLM-agnostic agent skills for creating **video and motion with code** �
 
 Every skill here is a standard `SKILL.md` (name + description frontmatter) that works with **any** coding agent — Claude Code, Cursor, GitHub Copilot, Codex, Gemini CLI, Muse, or a plain LLM pointed at the folder. Nothing here is Claude-only.
 
-**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason. Six more skills were added later (Dec 2026) from posts by [@felipe.sf.insider](https://www.instagram.com/felipe.sf.insider) (reverse-engineering any video into code) and [@quaseemprod](https://www.instagram.com/quaseemprod) (five tools to give Claude Code visual direction), checked with the same bar. A second @nikolassfaria reel (Dec 2026, 12 skills for Muse) added nine more entries after the same audit — Remotion and Lottie motion-design were already here, Blender stayed excluded — **28 entries total**. A Dec 2026 carousel by [@pedro___neres](https://www.instagram.com/pedro___neres) added four more after the same audit — its fifth pick, Taste Skill, was already here as `design-taste-frontend` — **32 entries total**.
+**Origin:** curated from 18 open-source repositories shared in an Instagram reel by [@nikolassfaria](https://www.instagram.com/nikolassfaria) (Dec 2026). Each repo was verified, read, and security-checked before inclusion. 13 made the cut; the 5 that didn't are listed at the bottom with the reason. Six more skills were added later (Dec 2026) from posts by [@felipe.sf.insider](https://www.instagram.com/felipe.sf.insider) (reverse-engineering any video into code) and [@quaseemprod](https://www.instagram.com/quaseemprod) (five tools to give Claude Code visual direction), checked with the same bar. A second @nikolassfaria reel (Dec 2026, 12 skills for Muse) added nine more entries after the same audit — Remotion and Lottie motion-design were already here, Blender stayed excluded — **28 entries total**. A Dec 2026 carousel by [@pedro___neres](https://www.instagram.com/pedro___neres) added four more after the same audit — its fifth pick, Taste Skill, was already here as `design-taste-frontend` — **32 entries total**. A Dec 2026 carousel by [@erickscur](https://www.instagram.com/erickscur) added one more, the Voicebox local voice studio, as an original guide — **33 entries total**.
 
 ## How to use
 
@@ -80,6 +80,7 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 |---|---|---|---|---|
 | [openverse-sfx](skills/openverse-sfx) | Licensed soundtrack for $0: searches Openverse's 5.2M free audio files, beat-matches music to cuts, places one SFX per big move, masters to −16 LUFS, writes `credits.txt`. | Music and sound effects for any video, with licensing handled properly. | FFmpeg, Python 3 + librosa | [Varnan-Tech/opendirectory](https://github.com/Varnan-Tech/opendirectory) (MIT) |
 | [whisperx](skills/whisperx) | Fast **local** speech recognition with word-level timestamps for captions. | TikTok-style word-by-word highlighted captions for Reels/Shorts, in Portuguese or English, without sending audio to any cloud. | Python, PyTorch, FFmpeg | [m-bain/whisperX](https://github.com/m-bain/whisperX) (BSD-2-Clause) |
+| [voicebox](skills/voicebox) | Original guide to Voicebox, a local-first AI voice studio: clone a voice from seconds of audio, generate speech in 23 languages across 9 TTS engines, dictate into any app, and let MCP agents speak in a cloned voice. The app stays upstream. | Narration/voiceover for videos without an ElevenLabs subscription, podcasts, dictation, agent voice output. The generation counterpart to whisperx (speech→text) and openverse-sfx (music/SFX). | Desktop app (Tauri); GPU recommended, small engines run on CPU | [jamiepine/voicebox](https://github.com/jamiepine/voicebox) (MIT source; per-engine weights licences vary — see Security notes) |
 
 ### Style reference
 
@@ -134,7 +135,7 @@ Once installed, you don't need to invoke skills by name. Describe the job and th
 2. **motion-design** — foundations (timing, easing, brand motion)
 3. **cinetic** — launch films
 4. **anidoodle** — illustrated / social content
-5. **openverse-sfx** + **whisperx** — audio and captions
+5. **openverse-sfx** + **whisperx** + **voicebox** — audio and captions: music/SFX, transcription, generated narration
 6. **reanimate** — when cloning a reference animation
 7. **r3f-postprocessing** + **tweakpane** — interactive 3D / demo work
 8. **mg-styles-15** — style reference
@@ -187,6 +188,7 @@ From the original 18, these 5 were deliberately excluded:
   - `gstack`'s `careful` and `guard` skills declare **PreToolUse hooks** that intercept shell commands and ask before destructive ones — protective by design, but they do execute on every command while active. The upstream setup also compiles tools with Bun; only Markdown skills are vendored here.
   - `claude-octopus` is a guide, not vendored code: the upstream plugin attaches 14+ lifecycle hooks and dispatches your tasks to external AI providers under your own accounts/API keys. Read `skills/claude-octopus/SKILL.md` before installing it.
   - `caveman` as vendored is prompt-only text. The upstream repo also ships a CLI, a compression proxy and a hooks plugin — none of that is included here.
+  - `voicebox` is a guide, not vendored code: the upstream app runs a local API/MCP server on `127.0.0.1:17493` (hardened in 0.7 against DNS rebinding/cross-site requests — read the upstream changelog before exposing it via proxy/LAN/Docker). Model weights download per engine; the app code is MIT but weights licences differ — **OmniVoice is CC-BY-NC (no commercial use)**, TADA is Llama 3.2 Community, Parakeet is CC-BY-4.0, the rest Apache-2.0/MIT. Voice cloning consent is on you: upstream cannot verify sample ownership.
   - `motion-design` suggests the LottieFiles Creator MCP **once**, only if you explicitly ask for a rendered file — an upsell, not a hidden instruction.
   - `motionmaxxing`'s bundled GSAP runtime is **not open source** — check its license before commercial use. Its ElevenLabs integration is opt-in and only uses a key you provide.
   - `whisperx` here is the **local** library. A cloud wrapper exists that uploads audio to Replicate and charges per call — it is intentionally not included.
@@ -221,7 +223,7 @@ cp -r anatomy/examples skills/anatomy/
 
 ## Licenses
 
-Each skill keeps its original author's license (MIT, Apache-2.0 or BSD-2-Clause — see the table and each skill folder; `web-design-guidelines` is the exception noted above). This collection's own files (this README and the five original guides in `mg-styles-15`, `tweakpane`, `whisperx`, `awesome-design-md` and `claude-octopus`) are MIT.
+Each skill keeps its original author's license (MIT, Apache-2.0 or BSD-2-Clause — see the table and each skill folder; `web-design-guidelines` is the exception noted above). This collection's own files (this README and the six original guides in `mg-styles-15`, `tweakpane`, `whisperx`, `awesome-design-md`, `claude-octopus` and `voicebox`) are MIT.
 
 ## Contributing
 
