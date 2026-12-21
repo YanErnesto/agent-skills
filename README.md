@@ -161,6 +161,7 @@ Not skills — configuration notes worth keeping next to them:
 
 - [Claude Code model routing](docs/claude-code-model-routing.md) — Sonnet as the main model, Opus only as advisor (`/advisor opus`), Haiku for subagents. Stops paying Opus prices for routine work. From a Dec 2026 reel by [@felipetambara.ia](https://www.instagram.com/felipetambara.ia), verified against Anthropic's official docs.
 - [20 AI tools from a dark-channel reel, verified](docs/ai-tools-dark-channel.md) — Seedance 2.5, Wan 2.2, Higgsfield, Nano Banana 2, Fish Audio, Stable Audio 3.0, 1of10, ComfyUI, RunPod and 11 more, each checked against its official site/repo: what it is, free/paid/open source, and where commercial use actually starts. From a Dec 2026 reel by [@rhajtxeira](https://www.instagram.com/rhajtxeira); claims that didn't verify are marked, not repeated.
+- [9 open-source alternatives to paid subscriptions, verified](docs/open-source-alternatives.md) — Higgsfield→Open Higgsfield, ElevenLabs→VoiceStudio, Semrush→OpenSEO, Notion→AppFlowy, Wispr→OpenWhispr, Asana→OpenProject, Calendly→Cal.diy, Intercom→Chatwoot, Loom→Cap, each checked on GitHub for existence, stars and licence, with self-hosting/API/licence caveats. From a Nov 2026 reel by [@yurigambogi.ia](https://www.instagram.com/yurigambogi.ia).
 
 ## What was left out (and why)
 
